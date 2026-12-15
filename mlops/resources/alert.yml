@@ -17,7 +17,7 @@ resources:
       evaluation:
         notification:
           subscriptions:
-          - user_email: "maria@cauchy.io"
+          - user_email: "${workspace.current_user.userName}"
           # - destination_id: "12345"
         comparison_operator: GREATER_THAN
         source:

@@ -37,20 +37,22 @@ targets:
   dev:
     default: true
     mode: development
+    variables:
+      usage_policy_id: "" # azure-labs has no budget policy; the default ID is the author's
     workspace:
-      host: https://adb-971256932836835.15.azuredatabricks.net
+      host: https://adb-7405618700225872.12.azuredatabricks.net
       root_path: "/Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.target}/${bundle.name}"
 
   acc:
     workspace:
-      host: https://adb-971256932836835.15.azuredatabricks.net
+      host: https://adb-7405618700225872.12.azuredatabricks.net
       root_path: "/Shared/.bundle/${bundle.target}/${bundle.name}"
     variables:
       schedule_pause_status: PAUSED
 
   prd:
     workspace:
-      host: https://adb-971256932836835.15.azuredatabricks.net
+      host: https://adb-7405618700225872.12.azuredatabricks.net
       root_path: "/Shared/.bundle/${bundle.target}/${bundle.name}"
     variables:
       schedule_pause_status: UNPAUSED
