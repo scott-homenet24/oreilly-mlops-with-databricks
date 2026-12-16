@@ -83,6 +83,12 @@ In every Databricks notebook (`mlops/notebooks`, `llmops/notebooks`), do NOT use
 
 ## MLOps chapters
 
+### Chapter 3: Ray Tune fails locally under `uv run`
+
+Ray's uv hook ships the cwd (`mlops/notebooks`) to workers and raises `RuntimeError`
+because `pyproject.toml` is one level up. The finetuning notebook sets
+`RAY_ENABLE_UV_RUN_RUNTIME_ENV=0` before importing `ray`.
+
 ### Chapter 3: `CatToIntTransformer` is defined inside `LightGBMModel.train`
 
 LightGBM supports integer-encoded categorical features, which often performs better than one-hot encoding (see the LightGBM docs for details). A custom encoder is needed so the model treats the integer-encoded features as categorical, and so earlier-unseen categories get `-1` assigned to avoid errors while computing predictions.

@@ -27,6 +27,10 @@ X_train, y_train, X_valid, y_valid = data_loader.split(
 )
 
 # COMMAND ----------
+# Under `uv run`, Ray ships only the current directory (no pyproject.toml) to its
+# workers and fails. Turn that off so workers use this venv. Set before importing ray.
+os.environ["RAY_ENABLE_UV_RUN_RUNTIME_ENV"] = "0"
+
 from ray import tune
 
 param_space = {
@@ -143,4 +147,5 @@ with mlflow.start_run(
 
 # COMMAND ----------
 best_result = results.get_best_result(metric="rmse", mode="min")
-best_result.config
+print("Best config:", best_result.config)
+print("Best metrics:", best_result.metrics)
