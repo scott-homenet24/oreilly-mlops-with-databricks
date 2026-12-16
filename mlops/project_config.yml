@@ -10,6 +10,12 @@ prd:
   catalog: mlops_prd
   schema: hotel_booking
 
+# Databricks Free Edition: no catalog creation needed, use the built-in one
+free:
+  catalog: workspace
+  schema: hotel_booking
+  usage_policy_id: null
+
 parameters:
   learning_rate: 0.05
   n_estimators: 200

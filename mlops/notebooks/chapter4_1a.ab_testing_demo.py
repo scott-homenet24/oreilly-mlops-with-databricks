@@ -1,5 +1,10 @@
 # Databricks notebook source
 # ruff: noqa
+# COMMAND ----------
+# MAGIC %pip install ..
+# MAGIC %restart_python
+
+# COMMAND ----------
 
 # A/B testing with a pyfunc wrapper. Two model variants are wrapped in one pyfunc
 # model that routes each request to A or B based on booking_id. booking_id is NOT
@@ -8,18 +13,18 @@
 # COMMAND ----------
 from hotel_booking.config import ProjectConfig
 
-cfg = ProjectConfig.from_yaml(config_path="../project_config.yml")
+cfg = ProjectConfig.from_yaml(config_path="../project_config.yml", env="free")
 
 model_name_a = f"{cfg.catalog}.{cfg.schema}.hotel_booking_basic"
 model_a_uri = f"models:/{model_name_a}@latest-model"
 
 # COMMAND ----------
-from pyspark.sql import SparkSession
+from databricks.connect import DatabricksSession
 
 from hotel_booking.data.data_loader import DataLoader
 from hotel_booking.models.lightgbm_model import LightGBMModel
 
-spark = SparkSession.builder.getOrCreate()
+spark = DatabricksSession.builder.getOrCreate()
 data_loader = DataLoader(spark=spark, config=cfg)
 X_train, y_train, X_test, y_test = data_loader.split()
 

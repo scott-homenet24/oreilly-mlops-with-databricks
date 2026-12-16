@@ -23,7 +23,7 @@ class ProjectConfig(BaseModel):
     catalog: str
     schema: str
     parameters: Parameters
-    usage_policy_id: str
+    usage_policy_id: str | None
 
     @classmethod
     def from_yaml(
@@ -35,17 +35,15 @@ class ProjectConfig(BaseModel):
         :param env: Environment name to load environment-specific settings
         :return: ProjectConfig instance initialized with parsed configuration
         """
-        if env not in ["prd", "acc", "dev"]:
-            raise ValueError(
-                f"Invalid environment: {env}. Expected 'prd', 'acc', or 'dev'"
-            )
+        envs = ["prd", "acc", "dev", "free"]
+        if env not in envs:
+            raise ValueError(f"Invalid environment: {env}. Expected one of {envs}")
 
         with open(config_path) as f:
             config_dict = yaml.safe_load(f)
-        config_dict["catalog"] = config_dict[env]["catalog"]
-        config_dict["schema"] = config_dict[env]["schema"]
-        for k in ["dev", "acc", "prd"]:
-            config_dict.pop(k)
+        config_dict.update(config_dict[env])
+        for k in envs:
+            config_dict.pop(k, None)
         return cls(**config_dict)
 
 

@@ -1,18 +1,22 @@
 # Databricks notebook source
 # ruff: noqa
+# COMMAND ----------
+# MAGIC %pip install ..
+# MAGIC %restart_python
+
+# COMMAND ----------
 
 import pandas as pd
-from pyspark.sql import SparkSession
+from databricks.connect import DatabricksSession
 
 from hotel_booking.config import ProjectConfig, Tags
 from hotel_booking.data import DataLoader, DataProcessor
-
 from hotel_booking.utils.common import set_mlflow_tracking_uri
 
 set_mlflow_tracking_uri()
-spark = SparkSession.builder.getOrCreate()
+spark = DatabricksSession.builder.getOrCreate()
 
-cfg = ProjectConfig.from_yaml("../project_config.yml")
+cfg = ProjectConfig.from_yaml("../project_config.yml", env="free")
 
 # Load and process the data
 df = pd.read_csv("../data/booking.csv")

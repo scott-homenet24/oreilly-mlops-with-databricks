@@ -1,10 +1,15 @@
 # Databricks notebook source
 # ruff: noqa
+# COMMAND ----------
+# MAGIC %pip install ..
+# MAGIC %restart_python
+
+# COMMAND ----------
 import os
 from datetime import datetime
 
 import pandas as pd
-from pyspark.sql import SparkSession
+from databricks.connect import DatabricksSession
 
 from hotel_booking.config import ProjectConfig
 from hotel_booking.data.data_loader import DataLoader
@@ -12,9 +17,9 @@ from hotel_booking.utils.common import set_mlflow_tracking_uri
 
 set_mlflow_tracking_uri()
 
-cfg = ProjectConfig.from_yaml(config_path="../project_config.yml")
+cfg = ProjectConfig.from_yaml(config_path="../project_config.yml", env="free")
 
-spark = SparkSession.builder.getOrCreate()
+spark = DatabricksSession.builder.getOrCreate()
 data_loader = DataLoader(spark=spark, config=cfg)
 
 X_train, y_train, X_valid, y_valid = data_loader.split(

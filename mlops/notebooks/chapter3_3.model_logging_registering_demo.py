@@ -1,13 +1,18 @@
 # Databricks notebook source
 # ruff: noqa
+# COMMAND ----------
+# MAGIC %pip install ..
+# MAGIC %restart_python
+
+# COMMAND ----------
 
 import json
 from datetime import datetime
 
 import mlflow
+from databricks.connect import DatabricksSession
 from mlflow import MlflowClient
 from mlflow.models import infer_signature
-from pyspark.sql import SparkSession
 
 from hotel_booking.config import ProjectConfig, Tags
 from hotel_booking.data.data_loader import DataLoader
@@ -15,9 +20,9 @@ from hotel_booking.models.lightgbm_model import LightGBMModel
 from hotel_booking.utils.common import set_mlflow_tracking_uri
 
 set_mlflow_tracking_uri()
-cfg = ProjectConfig.from_yaml(config_path="../project_config.yml")
+cfg = ProjectConfig.from_yaml(config_path="../project_config.yml", env="free")
 
-spark = SparkSession.builder.getOrCreate()
+spark = DatabricksSession.builder.getOrCreate()
 data_loader = DataLoader(spark=spark, config=cfg)
 X_train, y_train, X_test, y_test = data_loader.split()
 

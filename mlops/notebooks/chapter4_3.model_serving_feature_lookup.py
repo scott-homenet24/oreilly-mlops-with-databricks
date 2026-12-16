@@ -1,17 +1,22 @@
 # Databricks notebook source
 # ruff: noqa
+# COMMAND ----------
+# MAGIC %pip install ..
+# MAGIC %restart_python
+
+# COMMAND ----------
 from datetime import datetime
 
-from pyspark.sql import SparkSession
+from databricks.connect import DatabricksSession
 
 from hotel_booking.config import ProjectConfig
 from hotel_booking.data.data_loader import DataLoader
 from hotel_booking.utils.common import set_mlflow_tracking_uri
 
 set_mlflow_tracking_uri()
-cfg = ProjectConfig.from_yaml(config_path="../project_config.yml")
+cfg = ProjectConfig.from_yaml(config_path="../project_config.yml", env="free")
 
-spark = SparkSession.builder.getOrCreate()
+spark = DatabricksSession.builder.getOrCreate()
 
 data_loader = DataLoader(spark=spark, config=cfg)
 train_query, test_query = data_loader.generate_queries()
@@ -112,7 +117,6 @@ y_test = test_set[cfg.target]
 
 # COMMAND ----------
 from hotel_booking.models.lightgbm_model import LightGBMModel
-
 
 model = LightGBMModel(config=cfg)
 model.train(X_train=X_train, y_train=y_train)

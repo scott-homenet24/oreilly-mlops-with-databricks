@@ -1,6 +1,11 @@
 # Databricks notebook source
 # ruff: noqa
-from pyspark.sql import SparkSession
+# COMMAND ----------
+# MAGIC %pip install ..
+# MAGIC %restart_python
+
+# COMMAND ----------
+from databricks.connect import DatabricksSession
 from pyspark.sql import functions as F
 from pyspark.sql.types import (
     ArrayType,
@@ -11,7 +16,7 @@ from pyspark.sql.types import (
     StructType,
 )
 
-spark = SparkSession.builder.getOrCreate()
+spark = DatabricksSession.builder.getOrCreate()
 
 request_schema = StructType(
     [
@@ -55,7 +60,7 @@ response_schema = StructType(
 # parse and explode
 from hotel_booking.config import ProjectConfig
 
-cfg = ProjectConfig.from_yaml(config_path="../project_config.yml")
+cfg = ProjectConfig.from_yaml(config_path="../project_config.yml", env="free")
 catalog = cfg.catalog
 schema = cfg.schema
 inf_table = spark.table(f"{catalog}.{schema}.hotel_booking_monitoring_payload")

@@ -1,5 +1,10 @@
 # Databricks notebook source
 # ruff: noqa
+# COMMAND ----------
+# MAGIC %pip install ..
+# MAGIC %restart_python
+
+# COMMAND ----------
 
 import mlflow
 from mlflow import MlflowClient
@@ -9,7 +14,7 @@ from hotel_booking.utils.common import set_mlflow_tracking_uri
 
 set_mlflow_tracking_uri()
 
-cfg = ProjectConfig.from_yaml("../project_config.yml")
+cfg = ProjectConfig.from_yaml("../project_config.yml", env="free")
 
 catalog = cfg.catalog
 schema = cfg.schema

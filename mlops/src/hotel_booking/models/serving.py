@@ -10,7 +10,7 @@ from databricks.sdk.service.serving import (
 def serve_model(
     entity_name: str,
     entity_version: str,
-    budget_policy_id: str,
+    budget_policy_id: str | None,
     endpoint_name: str,
     catalog_name: str,
     schema_name: str,

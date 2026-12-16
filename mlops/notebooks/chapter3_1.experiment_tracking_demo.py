@@ -1,5 +1,10 @@
 # Databricks notebook source
 # ruff: noqa
+# COMMAND ----------
+# MAGIC %pip install ..
+# MAGIC %restart_python
+
+# COMMAND ----------
 import mlflow
 
 from hotel_booking.utils.common import set_mlflow_tracking_uri
@@ -59,21 +64,6 @@ print(run_info_dict["data"]["metrics"])
 print(run_info_dict["data"]["params"])
 
 # COMMAND ----------
-# search for runs
-from time import time
-
-time_hour_ago = int((time() - 3600) * 1000)
-
-runs = mlflow.search_runs(
-    search_all_experiments=True,  # or experiment_ids=[], or experiment_names=[]
-    order_by=["start_time DESC"],
-    filter_string="status='FINISHED' AND "
-    f"start_time>{time_hour_ago} AND "
-    "run_name LIKE '%demo-run%' AND "
-    "metrics.metric3>0",
-)
-
-# COMMAND ----------
 mlflow.start_run(run_id=run_id)
 mlflow.log_metric(key="metric3", value=3.0)
 # dynamically log metric (trainings epochs)
@@ -98,6 +88,21 @@ for i in range(0, 3):
     mlflow.log_image(image, key="demo_image", step=i)
 
 mlflow.end_run()
+
+# COMMAND ----------
+# search for runs
+from time import time
+
+time_hour_ago = int((time() - 3600) * 1000)
+
+runs = mlflow.search_runs(
+    search_all_experiments=True,  # or experiment_ids=[], or experiment_names=[]
+    order_by=["start_time DESC"],
+    filter_string="status='FINISHED' AND "
+    f"start_time>{time_hour_ago} AND "
+    "run_name LIKE '%demo-run%' AND "
+    "metrics.metric3>0",
+)
 
 # COMMAND ----------
 # load objects

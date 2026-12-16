@@ -147,6 +147,21 @@ targets:
 
 The committed [mlops/databricks.yml](mlops/databricks.yml) keeps the `dev` target on default job clusters (no `cluster_id`, no `dynamic_version`); the override above is the local dev-speed tweak described in the chapter.
 
+### Chapter 5: the `free` target (Databricks Free Edition)
+
+[mlops/databricks.yml](mlops/databricks.yml) has a `free` target for the user's Free Edition
+workspace (CLI profile `free-edition`). Free Edition is serverless-only, has one 2X-Small
+warehouse and no account console, so: `usage_policy_id: ""`, and `env=free` maps to the
+built-in `workspace` catalog in `project_config.yml`. The classic-compute monitoring job
+and the PRO warehouse in `alert.yml` will not deploy there.
+
+Notebooks run by hand in the workspace need the package installed first
+(`%pip install ..`), and `env="free"` where they load the config. All notebooks do this now,
+so they target Free Edition only.
+
+Notebooks use `DatabricksSession` (not `SparkSession.builder`) so they also run locally:
+`uv run --env-file ../.env python <notebook>.py` from `mlops/notebooks`.
+
 ## LLMOps chapters
 
 ### Vector search: endpoint and index creation are async; wait before using them

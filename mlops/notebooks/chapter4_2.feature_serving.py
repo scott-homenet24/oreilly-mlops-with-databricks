@@ -1,14 +1,19 @@
 # Databricks notebook source
 # ruff: noqa
+# COMMAND ----------
+# MAGIC %pip install ..
+# MAGIC %restart_python
+
+# COMMAND ----------
 
 import mlflow
-from pyspark.sql import SparkSession
+from databricks.connect import DatabricksSession
 from pyspark.sql.functions import col, struct
 
 from hotel_booking.config import ProjectConfig
 
-cfg = ProjectConfig.from_yaml("../project_config.yml")
-spark = SparkSession.builder.getOrCreate()
+cfg = ProjectConfig.from_yaml("../project_config.yml", env="free")
+spark = DatabricksSession.builder.getOrCreate()
 
 model_name = f"{cfg.catalog}.{cfg.schema}.hotel_booking_basic"
 model_uri = f"models:/{model_name}@latest-model"

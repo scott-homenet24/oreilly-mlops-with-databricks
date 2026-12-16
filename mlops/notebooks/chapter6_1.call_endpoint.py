@@ -1,24 +1,29 @@
 # Databricks notebook source
 # ruff: noqa
+# COMMAND ----------
+# MAGIC %pip install ..
+# MAGIC %restart_python
+
+# COMMAND ----------
 
 import time
 
 import pandas as pd
 import requests
+from databricks.connect import DatabricksSession
 from databricks.sdk import WorkspaceClient
 from loguru import logger
-from pyspark.sql import SparkSession
 
 from hotel_booking.config import ProjectConfig
 
 # COMMAND ----------
-cfg = ProjectConfig.from_yaml(config_path="../project_config.yml")
+cfg = ProjectConfig.from_yaml(config_path="../project_config.yml", env="free")
 catalog = cfg.catalog
 schema = cfg.schema
 
 # COMMAND ----------
 # Read source table
-spark = SparkSession.builder.getOrCreate()
+spark = DatabricksSession.builder.getOrCreate()
 input_data = spark.table(f"{catalog}.{schema}.hotel_booking").toPandas()
 
 # Define required columns for endpoint

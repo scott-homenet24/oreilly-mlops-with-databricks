@@ -1,19 +1,24 @@
 # Databricks notebook source
 # ruff: noqa
-from pyspark.sql import SparkSession
+# COMMAND ----------
+# MAGIC %pip install ..
+# MAGIC %restart_python
+
+# COMMAND ----------
+from databricks.connect import DatabricksSession
 
 from hotel_booking.config import ProjectConfig
 
-spark = SparkSession.builder.getOrCreate()
+spark = DatabricksSession.builder.getOrCreate()
 
-cfg = ProjectConfig.from_yaml("../project_config.yml")
+cfg = ProjectConfig.from_yaml("../project_config.yml", env="free")
 catalog = cfg.catalog
 schema = cfg.schema
 
 # COMMAND ----------
 # Create catalog and schema if they do not exist
 # spark.sql(f"CREATE CATALOG IF NOT EXISTS {catalog}")
-# spark.sql(f"CREATE SCHEMA IF NOT EXISTS {catalog}.{schema}")
+spark.sql(f"CREATE SCHEMA IF NOT EXISTS {catalog}.{schema}")
 
 
 # COMMAND ----------

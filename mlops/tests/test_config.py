@@ -20,6 +20,13 @@ def test_from_yaml_pops_all_env_blocks(tmp_path, cfg: ProjectConfig) -> None:
     assert "dev" not in dumped
     assert "acc" not in dumped
     assert "prd" not in dumped
+    assert "free" not in dumped
+
+
+def test_from_yaml_resolves_free_edition_env() -> None:
+    cfg = ProjectConfig.from_yaml(config_path="project_config.yml", env="free")
+    assert cfg.catalog == "workspace"
+    assert cfg.usage_policy_id is None
 
 
 def test_from_yaml_rejects_unknown_env() -> None:
