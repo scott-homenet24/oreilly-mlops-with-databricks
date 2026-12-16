@@ -26,9 +26,7 @@ class ProjectConfig(BaseModel):
     usage_policy_id: str | None
 
     @classmethod
-    def from_yaml(
-        cls: "ProjectConfig", config_path: str, env: str = "dev"
-    ) -> "ProjectConfig":
+    def from_yaml(cls, config_path: str, env: str = "dev") -> "ProjectConfig":
         """Load and parse configuration settings from a YAML file.
 
         :param config_path: Path to the YAML configuration file
